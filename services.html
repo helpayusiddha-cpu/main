@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ayusiddha | Treatments</title>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ── DESIGN SYSTEM VARIABLES ── */
+    :root {
+      --bg-warm-ivory: #F4EAE2;
+      --bg-warm-ivory-dark: #EBE0D7;
+      --color-forest-green: #1F4D3A;
+      --color-forest-green-rgb: 31, 77, 58;
+      --color-gold: #B88A44;
+      --color-gold-hover: #A37633;
+      --color-text-charcoal: #2F4038;
+      --color-border-beige: #DCCEBF;
+      --color-white: #FFFFFF;
+      --color-white-translucent: rgba(255, 255, 255, 0.8);
+      
+      --font-headings: 'Cormorant Garamond', serif;
+      --font-body: 'Manrope', sans-serif;
+      
+      --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      --transition-quick: all 0.2s ease;
+      
+      --shadow-premium: 0 10px 40px -10px rgba(31, 77, 58, 0.08);
+      --shadow-premium-hover: 0 20px 50px -10px rgba(31, 77, 58, 0.15);
+      
+      --border-radius-card: 20px;
+      --border-radius-button: 12px;
+    }
+
+    /* ── BASE RESET & STYLING ── */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-warm-ivory);
+      color: var(--color-text-charcoal);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-color: var(--bg-warm-ivory);
+    }
+
+    /* Scrollbar Style */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-warm-ivory-dark);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--color-border-beige);
+      border-radius: 5px;
+      border: 2px solid var(--bg-warm-ivory-dark);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--color-gold);
+    }
+
+    /* ── TYPOGRAPHY ── */
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-headings);
+      color: var(--color-forest-green);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      color: var(--color-text-charcoal);
+      font-size: 1.125rem;
+      font-weight: 400;
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+      transition: var(--transition-quick);
+    }
+
+    /* ── LAYOUT UTILITIES ── */
+    .container {
+      max-width: 100%;
+      padding: 0 100px;
+      position: relative;
+    }
+
+    .section {
+      padding: 140px 0;
+      position: relative;
+    }
+
+    .section-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .section-eyebrow-line {
+      width: 28px;
+      height: 1px;
+      background-color: var(--color-gold);
+    }
+
+    .section-eyebrow span {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--color-gold);
+    }
+
+    .section-title {
+      font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+      line-height: 1.15;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px 36px;
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      border-radius: var(--border-radius-button);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background-color: var(--color-forest-green);
+      color: var(--color-white);
+      box-shadow: 0 4px 15px rgba(31, 77, 58, 0.15);
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(31, 77, 58, 0.25);
+      background-color: #173d2d;
+    }
+    .btn-secondary {
+      background-color: transparent;
+      border-color: var(--color-forest-green);
+      color: var(--color-forest-green);
+    }
+    .btn-secondary:hover {
+      background-color: var(--color-forest-green);
+      color: var(--color-white);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 25px rgba(31, 77, 58, 0.15);
+    }
+
+    /* ── HEADER ── */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background-color: rgba(244, 234, 226, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(220, 206, 191, 0.4);
+      transition: var(--transition-smooth);
+    }
+    header.scrolled {
+      padding: 10px 0;
+      box-shadow: 0 10px 30px rgba(31, 77, 58, 0.04);
+      background-color: rgba(244, 234, 226, 0.95);
+    }
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 90px;
+      transition: var(--transition-smooth);
+    }
+    header.scrolled .nav-container { height: 70px; }
+    .logo-wrap { display: flex; align-items: center; gap: 12px; }
+    .logo-img { height: 48px; width: auto; transition: var(--transition-smooth); }
+    header.scrolled .logo-img { height: 40px; }
+    .logo-wordmark {
+      height: 28px;
+      width: auto;
+      transition: var(--transition-smooth);
+      opacity: 0.5;
+    }
+    header.scrolled .logo-wordmark { height: 22px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      list-style: none;
+      margin-left: auto;
+      margin-right: 40px;
+    }
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--color-text-charcoal);
+      position: relative;
+      padding: 6px 0;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background-color: var(--color-gold);
+      transition: var(--transition-smooth);
+    }
+    .nav-links a:hover { color: var(--color-forest-green); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a.active { color: var(--color-forest-green); }
+    .nav-links a.active::after { width: 100%; }
+    .header-cta { display: flex; align-items: center; gap: 20px; }
+    .header-cta .btn { padding: 10px 24px; font-size: 0.9375rem; border-radius: 10px; }
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      width: 26px;
+      height: 18px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      z-index: 1002;
+    }
+    .menu-toggle span {
+      display: block;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-forest-green);
+      transition: var(--transition-smooth);
+      border-radius: 2px;
+    }
+
+    /* ── PAGE TITLE BANNER ── */
+    .page-banner {
+      background-color: var(--bg-warm-ivory-dark);
+      padding: 180px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── SERVICES GRID ── */
+    .services-main-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .service-card {
+      background-color: var(--bg-warm-ivory);
+      border: 1px solid var(--color-border-beige);
+      border-radius: var(--border-radius-card);
+      padding: 48px 40px;
+      transition: var(--transition-smooth);
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, transparent 0%, rgba(31, 77, 58, 0.02) 100%);
+      transition: var(--transition-smooth);
+      z-index: -1;
+    }
+    .service-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-premium-hover);
+      border-color: var(--color-gold);
+    }
+    .service-card:hover::after { height: 100%; }
+
+    .service-number {
+      position: absolute;
+      top: 36px;
+      right: 40px;
+      font-family: var(--font-headings);
+      font-size: 3.5rem;
+      font-weight: 300;
+      color: rgba(184, 138, 68, 0.15);
+      line-height: 1;
+    }
+
+    .service-icon {
+      width: 50px;
+      height: 50px;
+      color: var(--color-forest-green);
+      margin-bottom: 32px;
+    }
+
+    .service-name { font-size: 1.75rem; margin-bottom: 8px; }
+    .service-marathi {
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--color-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 20px;
+    }
+    .service-desc { font-size: 1rem; opacity: 0.85; line-height: 1.65; margin: 0; }
+
+    /* ── TABS CONTAINER ── */
+    .conditions-container {
+      background-color: var(--bg-warm-ivory-dark);
+      border-radius: var(--border-radius-card);
+      border: 1px solid var(--color-border-beige);
+      padding: 60px 48px;
+      margin-top: 100px;
+    }
+    .conditions-header { text-align: center; margin-bottom: 44px; }
+    .conditions-header h3 { font-size: 2.25rem; margin-bottom: 12px; }
+    .conditions-header p { font-size: 1.125rem; max-width: 600px; margin: 0 auto; opacity: 0.85; }
+    .conditions-tabs { display: flex; justify-content: center; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+    
+    .tab-btn {
+      background-color: var(--bg-warm-ivory);
+      border: 1px solid var(--color-border-beige);
+      color: var(--color-text-charcoal);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      padding: 12px 28px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .tab-btn:hover { border-color: var(--color-forest-green); color: var(--color-forest-green); }
+    .tab-btn.active {
+      background-color: var(--color-forest-green);
+      border-color: var(--color-forest-green);
+      color: var(--color-white);
+      box-shadow: 0 4px 15px rgba(31, 77, 58, 0.1);
+    }
+    .tab-panel { display: none; animation: fadeIn 0.6s ease forwards; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .panel-content h4 { font-size: 1.875rem; margin-bottom: 16px; }
+    .panel-content p { font-size: 1.0625rem; margin-bottom: 24px; opacity: 0.85; }
+    .conditions-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; list-style: none; }
+    .conditions-list li { display: flex; align-items: center; gap: 12px; font-size: 1rem; font-weight: 500; }
+    .conditions-list li svg { width: 18px; height: 18px; color: var(--color-gold); flex-shrink: 0; }
+    .panel-visual { border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-premium); aspect-ratio: 16/10; background-color: var(--bg-warm-ivory); }
+    .panel-visual img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── FOOTER ── */
+    footer {
+      background-color: #173226;
+      padding: 100px 0 40px;
+      color: rgba(244, 234, 226, 0.75);
+      border-top: 1px solid rgba(220, 206, 191, 0.1);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      gap: 60px;
+      margin-bottom: 80px;
+    }
+    .footer-logo-wrap { margin-bottom: 28px; }
+    .footer-logo-wordmark { height: 24px; width: auto; }
+    .footer-desc { font-size: 0.9375rem; line-height: 1.65; margin-bottom: 24px; color: rgba(244, 234, 226, 0.75); }
+    footer p { color: rgba(244, 234, 226, 0.75); }
+    footer strong { color: var(--color-gold); }
+    .footer-quote { font-family: var(--font-headings); font-size: 1.125rem; font-style: italic; color: var(--color-gold); }
+    .footer-col h3 {
+      color: var(--color-gold);
+      font-family: var(--font-body);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.25em;
+      margin-bottom: 28px;
+    }
+    .footer-links-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+    .footer-links-list a { font-size: 0.9375rem; color: rgba(244, 234, 226, 0.7); transition: var(--transition-quick); }
+    .footer-links-list a:hover { color: var(--color-white); padding-left: 4px; }
+    .footer-contact-info { font-size: 0.9375rem; line-height: 1.6; }
+    .footer-contact-info p { color: rgba(244, 234, 226, 0.7); margin-bottom: 16px; }
+    .footer-contact-label { display: block; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--color-gold); margin-bottom: 4px; }
+    .footer-bottom {
+      border-top: 1px solid rgba(244, 234, 226, 0.08);
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-copy { font-size: 0.8125rem; }
+    .footer-meta { font-size: 0.8125rem; font-weight: 500; color: var(--color-white); }
+    .footer-social-wrap { margin-top: 18px; display: flex; align-items: center; }
+    .footer-social-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-gold);
+      transition: var(--transition-smooth);
+      opacity: 0.9;
+      text-decoration: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(184, 138, 68, 0.4);
+      border-radius: 50%;
+      background: rgba(184, 138, 68, 0.05);
+    }
+    .footer-social-link:hover {
+      opacity: 1;
+      color: var(--color-white);
+      border-color: var(--color-gold);
+      background: rgba(184, 138, 68, 0.2);
+      transform: translateY(-3px);
+      box-shadow: 0 6px 15px rgba(184, 138, 68, 0.2);
+    }
+    .footer-social-link svg {
+      width: 24px;
+      height: 24px;
+      transition: var(--transition-smooth);
+    }
+    .footer-social-link:hover svg { transform: scale(1.1); }
+    .footer-disclaimer { width: 100%; border-top: 1px solid rgba(244, 234, 226, 0.08); margin-top: 40px; padding-top: 24px; font-size: 0.75rem; line-height: 1.6; opacity: 0.6; text-align: justify; }
+
+    /* ── FLOATING WHATSAPP BUTTON ── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 40px;
+      right: 40px;
+      width: 60px;
+      height: 60px;
+      background-color: #25D366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-white);
+      z-index: 999;
+      box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .whatsapp-float svg { width: 32px; height: 32px; }
+
+    /* ── ANIMATION REVEAL ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cart Indicator */
+    .cart-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--color-forest-green);
+      transition: var(--transition-quick);
+      padding: 8px;
+    }
+    .cart-btn:hover {
+      color: var(--color-gold);
+    }
+    .cart-btn svg {
+      width: 26px;
+      height: 26px;
+    }
+    .cart-count {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background-color: var(--color-gold);
+      color: var(--color-white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: popScale 0.3s ease;
+    }
+    @keyframes popScale {
+      from { transform: scale(0.5); }
+      to { transform: scale(1); }
+    }
+
+    /* ── CART SLIDE-OUT PANEL ── */
+    .cart-panel {
+      position: fixed;
+      top: 0;
+      right: -420px;
+      width: 100%;
+      max-width: 420px;
+      height: 100vh;
+      background-color: var(--bg-warm-ivory);
+      box-shadow: -15px 0 40px rgba(31, 77, 58, 0.15);
+      z-index: 2000;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--color-border-beige);
+    }
+    .cart-panel.open {
+      right: 0;
+    }
+    .cart-header {
+      padding: 24px 32px;
+      border-bottom: 1px solid var(--color-border-beige);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background-color: var(--bg-warm-ivory-dark);
+    }
+    .cart-header h3 {
+      font-size: 1.625rem;
+    }
+    .close-cart-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--color-forest-green);
+      font-size: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+    }
+    .cart-items-wrap {
+      flex-grow: 1;
+      overflow-y: auto;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    /* Cart Item Card */
+    .cart-item {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--color-border-beige);
+    }
+    .cart-item-visual {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      background-color: var(--bg-warm-ivory-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .cart-item-visual svg {
+      width: 32px;
+      height: 32px;
+      color: var(--color-forest-green);
+    }
+    .cart-item-info {
+      flex-grow: 1;
+    }
+    .cart-item-name {
+      font-size: 1.0625rem;
+      font-weight: 600;
+      color: var(--color-forest-green);
+      margin-bottom: 2px;
+    }
+    .cart-item-size {
+      font-size: 0.8125rem;
+      opacity: 0.7;
+      margin-bottom: 8px;
+    }
+    .cart-item-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      border: 1px solid var(--color-border-beige);
+      border-radius: 6px;
+      background-color: var(--color-white);
+    }
+    .qty-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px 10px;
+      font-size: 0.875rem;
+      color: var(--color-forest-green);
+      font-weight: bold;
+    }
+    .qty-value {
+      font-size: 0.875rem;
+      font-weight: 600;
+      padding: 0 8px;
+    }
+    .cart-item-price {
+      font-weight: 600;
+      color: var(--color-forest-green);
+      font-size: 0.9375rem;
+    }
+    .delete-item-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #b22222;
+      opacity: 0.6;
+      transition: var(--transition-quick);
+      padding: 4px;
+    }
+    .delete-item-btn:hover {
+      opacity: 1;
+    }
+    .delete-item-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 60px 0;
+      color: var(--color-text-charcoal);
+      opacity: 0.6;
+    }
+    .cart-empty svg {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 16px;
+      color: var(--color-border-beige);
+    }
+
+    .cart-footer {
+      padding: 32px;
+      background-color: var(--bg-warm-ivory-dark);
+      border-top: 1px solid var(--color-border-beige);
+    }
+    .cart-summary-line {
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+      color: var(--color-forest-green);
+    }
+    .checkout-btn {
+      width: 100%;
+      background-color: var(--color-forest-green);
+      color: var(--color-white);
+      border: none;
+      padding: 16px 0;
+      border-radius: var(--border-radius-button);
+      font-family: var(--font-body);
+      font-size: 1.0625rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    .checkout-btn:hover {
+      background-color: #173d2d;
+      transform: translateY(-2px);
+    }
+    .checkout-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cart-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(31, 77, 58, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition-smooth);
+    }
+    .cart-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .mobile-cta-li { display: none; }
+    .mobile-break { display: none; }
+    .desktop-separator { display: inline; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .container { padding: 0 32px; }
+      .section { padding: 100px 0; }
+      .services-main-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px; }
+
+      /* Mobile Navigation rules moved to activate at 1024px */
+      .nav-container {
+        position: relative;
+      }
+      .logo-wrap {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        margin: 0;
+        padding: 0;
+        z-index: 10;
+      }
+      .logo-wordmark {
+        display: none !important;
+      }
+      .header-cta {
+        display: flex !important;
+        position: absolute;
+        left: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 10;
+      }
+      .header-cta .btn {
+        display: none !important;
+      }
+      .menu-toggle {
+        display: flex;
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 1002;
+      }
+      .nav-links .mobile-cta-li {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+      }
+      .footer-meta {
+        display: none;
+      }
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+      .collapsible-footer-col h3 {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        margin-bottom: 0;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(220, 206, 191, 0.12);
+      }
+      .collapsible-footer-col h3::after {
+        display: inline-block;
+        content: '▼';
+        font-size: 0.7rem;
+        margin-left: 8px;
+        transition: transform 0.2s ease;
+        color: var(--color-gold);
+      }
+      .collapsible-footer-col.active h3 {
+        margin-bottom: 16px;
+        border-bottom-color: transparent;
+      }
+      .collapsible-footer-col.active h3::after {
+        transform: rotate(180deg);
+      }
+      .collapsible-footer-col .footer-links-list,
+      .collapsible-footer-col .footer-contact-info {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease-out;
+      }
+      .collapsible-footer-col.active .footer-links-list,
+      .collapsible-footer-col.active .footer-contact-info {
+        max-height: 350px;
+        margin-bottom: 16px;
+      }
+      .mobile-break {
+        display: block;
+        margin-top: 8px;
+      }
+      .desktop-separator {
+        display: none;
+      }
+      .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 100%;
+        max-width: 320px;
+        height: 100vh;
+        background-color: var(--bg-warm-ivory);
+        box-shadow: -10px 0 40px rgba(31, 77, 58, 0.15);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 32px;
+        transition: var(--transition-smooth);
+        z-index: 1001;
+        border-left: 1px solid var(--color-border-beige);
+        padding: 40px;
+        margin-left: 0;
+        margin-right: 0;
+      }
+      .nav-links.active { right: 0; }
+      .header-cta { display: none; }
+      .nav-links .mobile-cta-li {
+        display: block;
+        width: 100%;
+        margin-top: 10px;
+      }
+      .nav-links .mobile-cta-li a.btn {
+        color: var(--color-white) !important;
+        padding: 12px 24px !important;
+        font-size: 0.9375rem !important;
+        font-weight: 500 !important;
+        border-radius: 10px !important;
+        display: inline-flex !important;
+        background-color: var(--color-forest-green) !important;
+        box-shadow: 0 4px 15px rgba(31, 77, 58, 0.15) !important;
+        text-align: center;
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+      }
+      .nav-links .mobile-cta-li a.btn::after {
+        display: none !important;
+      }
+      .menu-toggle.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+      .menu-toggle.active span:nth-child(2) { opacity: 0; }
+      .menu-toggle.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+    }
+    @media (max-width: 768px) {
+      .services-main-grid { grid-template-columns: 1fr; }
+      .panel-grid { grid-template-columns: 1fr; gap: 30px; }
+      .panel-visual { order: -1; }
+      .conditions-list { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 480px) {
+      .container { padding: 0 20px; }
+      .section { padding: 80px 0; }
+      .conditions-container { padding: 40px 20px; }
+      .tab-btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER / NAVIGATION ── -->
+  <header id="header">
+    <div class="container">
+      <nav class="nav-container">
+        <a href="index.html" class="logo-wrap" aria-label="Ayusiddha Home">
+          <img src="logo.svg" alt="Ayusiddha" class="logo-img">
+          <img src="Wordmark.svg" alt="Ayusiddha" class="logo-wordmark">
+        </a>
+        
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="services.html" class="active">Treatments</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li class="mobile-cta-li">
+            <a href="consultations.html" class="btn btn-primary">Book Consultation</a>
+          </li>
+        </ul>
+        
+        <div class="header-cta">
+          <!-- Cart Button -->
+          <button class="cart-btn" onclick="toggleCart()" aria-label="View Shopping Cart">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <span class="cart-count" id="cartCount" style="display: none;">0</span>
+          </button>
+          <a href="consultations.html" class="btn btn-primary">Book Consultation</a>
+        </div>
+        
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle Navigation Menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ── PAGE BANNER ── -->
+  <section class="page-banner">
+    <div class="container">
+      <div class="reveal">
+        <div class="section-eyebrow">
+          <div class="section-eyebrow-line"></div>
+          <span>Our Therapies · उपचार</span>
+        </div>
+        <h1 class="section-title">The Five Sacred Therapies</h1>
+        <p class="section-subtitle" style="margin-top: 16px; max-width: 680px;">Each treatment is a complete science in itself — drawing from thousands of years of accumulated wisdom, refined and personalised for the modern patient.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CORE SERVICES ── -->
+  <section class="section">
+    <div class="container">
+      <div class="services-main-grid">
+        <!-- Service 1 -->
+        <div class="service-card reveal">
+          <div class="service-number">01</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M14 12a2 2 0 11-4 0 2 2 0 014 0z"/>
+          </svg>
+          <h3 class="service-name">Panchakarma</h3>
+          <div class="service-marathi">पंचकर्म — शरीर शुद्धीकरण</div>
+          <p class="service-desc">
+            The ultimate Ayurvedic purification. A tailored 5-step clinical detoxification to extract deep cellular metabolic waste (Ama), reset digestive fire, and rebalance Vata, Pitta, and Kapha.
+          </p>
+        </div>
+        
+        <!-- Service 2 -->
+        <div class="service-card reveal" style="transition-delay: 0.1s;">
+          <div class="service-number">02</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+          </svg>
+          <h3 class="service-name">Abhyanga Massage</h3>
+          <div class="service-marathi">अभ्यंग — सर्वांग तेल मालिश</div>
+          <p class="service-desc">
+            A deeply nourishing, synchronous warm oil massage utilizing customized herbalised oils. Stimulates vital energy points (Marma) to encourage lymph drainage, relax muscles, and soothe nerves.
+          </p>
+        </div>
+        
+        <!-- Service 3 -->
+        <div class="service-card reveal" style="transition-delay: 0.2s;">
+          <div class="service-number">03</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25zm0 3.75a6 6 0 100 12 6 6 0 000-12z"/>
+          </svg>
+          <h3 class="service-name">Shirodhara</h3>
+          <div class="service-marathi">शिरोधारा — मनःशांती चिकित्सा</div>
+          <p class="service-desc">
+            A continuous stream of warm, herb-infused oil poured over the forehead (ajna chakra). Stillness for the nervous system; ideal for treating insomnia, anxiety, chronic fatigue, and migraine.
+          </p>
+        </div>
+        
+        <!-- Service 4 -->
+        <div class="service-card reveal">
+          <div class="service-number">04</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+          </svg>
+          <h3 class="service-name">Herbal Treatments</h3>
+          <div class="service-marathi">औषधी वनस्पती चिकित्सा</div>
+          <p class="service-desc">
+            Prescription of certified organic, premium single herbs and complex classical preparations (Kashayas, Ghritas, Arishtas) optimized for your digestion (Agni) and biological state.
+          </p>
+        </div>
+        
+        <!-- Service 5 -->
+        <div class="service-card reveal" style="transition-delay: 0.1s;">
+          <div class="service-number">05</div>
+          <svg class="service-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.2" d="M12 3v1m0 16v1m9-9h-1M4 9H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707"/>
+          </svg>
+          <h3 class="service-name">Dietary Consultation</h3>
+          <div class="service-marathi">आहार आणि जीवनशैली</div>
+          <p class="service-desc">
+            In Ayurveda, food is medicine. We chart your complete seasonal diet plan, listing ideal cooking protocols, food times, and incompatible combinations (Viruddha Ahara) to anchor health.
+          </p>
+        </div>
+
+        <!-- CTA Card: Not Sure Where to Begin? -->
+        <div class="service-card reveal" style="background: rgba(184,138,68,0.06); border-color: rgba(184,138,68,0.3); transition-delay: 0.2s;">
+          <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; padding: 20px 10px;">
+            <h3 style="font-family: var(--font-headings); font-size: 1.75rem; color: var(--color-forest-green); margin-bottom: 16px; font-weight: 600;">Not Sure Where to Begin?</h3>
+            <p style="font-size: 0.9375rem; color: var(--color-text-charcoal); opacity: 0.75; line-height: 1.7; margin-bottom: 28px;">Book an initial prakriti assessment and we will guide you to the ideal treatment pathway.</p>
+            <a href="contact.html" class="btn btn-primary">Book Assessment</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── INTERACTIVE SPECIALIZED TREATMENT TABS ── -->
+      <div class="conditions-container reveal">
+        <div class="conditions-header">
+          <h3>Targeted Clinical Specialties</h3>
+          <p>Dr. Monali Pawar provides deep therapeutic resolution for complex chronic disorders using specialized Ayurvedic protocols.</p>
+        </div>
+        
+        <div class="conditions-tabs">
+          <button class="tab-btn active" onclick="switchTab(event, 'hair-health')">Hair & Scalp Health</button>
+          <button class="tab-btn" onclick="switchTab(event, 'skin-wellness')">Skin Wellness</button>
+          <button class="tab-btn" onclick="switchTab(event, 'womens-health')">Women's Endocrine</button>
+          <button class="tab-btn" onclick="switchTab(event, 'metabolic-health')">Liver & Metabolism</button>
+        </div>
+
+        <!-- Tab 1: Hair Health -->
+        <div id="hair-health" class="tab-panel active">
+          <div class="panel-grid">
+            <div class="panel-content">
+              <h4>Scalp & Hair Follicle Restoration</h4>
+              <p>Ayurvedic trichology traces hair issues to excess internal heat (Pitta) and bone tissue malnutrition (Asthi Dhatu Kshaya). By cooling the blood and supplying trace nourishment directly to the follicle, we treat roots instead of just strands.</p>
+              <ul class="conditions-list">
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Chronic Hair Loss / Fall
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Alopecia Areata / Baldness
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Severe Dandruff & Itching
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Scalp Psoriasis & Eczema
+                </li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <img src="treatment_hair_scalp.jpg" alt="Patient receiving relaxing Shirodhara warm oil therapy for hair follicle restoration">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Skin Wellness -->
+        <div id="skin-wellness" class="tab-panel">
+          <div class="panel-grid">
+            <div class="panel-content">
+              <h4>Skin Detoxification & Radiance</h4>
+              <p>Skin disorders (Kustha) arise when toxic waste (Ama) pollutes the blood (Rakta Dhatu). Our internal blood-purifiers and topical cooling treatments clear cellular debris, clearing deep inflammation naturally.</p>
+              <ul class="conditions-list">
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Chronic Acne & Pimples
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Eczema & Inflammatory Rash
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Hyperpigmentation & Dullness
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Psoriasis Plaque Management
+                </li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <img src="treatment_skin_wellness.jpg" alt="Patient undergoing soothing Mukha Lepanam natural turmeric and sandalwood facial pack therapy">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Women's Health -->
+        <div id="womens-health" class="tab-panel">
+          <div class="panel-grid">
+            <div class="panel-content">
+              <h4>Endocrine & Reproductive Harmony</h4>
+              <p>Hormonal disruption is characterized by blocked channels (Srotas) in the pelvis. Traditional herbs and specialized uterine cleansing therapies resolve cysts, regulate periods, and calm stress-linked endocrine imbalances.</p>
+              <ul class="conditions-list">
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  PCOS & PCOD Resolution
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Ovarian & Chocolate Cysts
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Irregular Period Cycles
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Thyroid Hormonal Imbalance
+                </li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <img src="treatment_womens_health.jpg" alt="Patient receiving soothing Kizhi herbal poultice steam compress massage for endocrine balance">
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 4: Metabolic Health -->
+        <div id="metabolic-health" class="tab-panel">
+          <div class="panel-grid">
+            <div class="panel-content">
+              <h4>Liver, Digestion & Metabolic Fire</h4>
+              <p>Metabolic ailments reflect a weakened digestive fire (Agni) leading to toxic fat storage (Meda). Restoring liver enzyme pathways and deep tissue cleansing naturally manages body weight and balances iron absorption.</p>
+              <ul class="conditions-list">
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Fatty Liver & Sluggish Digestion
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Weight Management / Obesity
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Iron Deficiency / Anemia
+                </li>
+                <li>
+                  <svg fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  Hyperacidity & IBS
+                </li>
+              </ul>
+            </div>
+            <div class="panel-visual">
+              <img src="treatment_metabolic_health.jpg" alt="Patient undergoing deep Swedana Kati Vasti warm oil pool therapy for metabolic detoxification">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── CART DRAWER PANEL ── -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+  <div class="cart-panel" id="cartPanel">
+    <div class="cart-header">
+      <h3>Your Apothecary Cart</h3>
+      <button class="close-cart-btn" onclick="toggleCart()" aria-label="Close Shopping Cart">✕</button>
+    </div>
+    
+    <div class="cart-items-wrap" id="cartItemsContainer">
+      <!-- Cart items injected here via JS -->
+    </div>
+    
+    <div class="cart-footer">
+      <div class="cart-summary-line">
+        <span>Subtotal</span>
+        <span id="cartSubtotal">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="checkoutWhatsApp()">
+        Checkout via WhatsApp →
+      </button>
+    </div>
+  </div>
+
+  <!-- ── FOOTER ── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="footer-logo-wrap">
+            <img src="Wordmark_gold.svg" alt="Ayusiddha" class="footer-logo-wordmark">
+          </div>
+          <p class="footer-desc">
+            Ayusiddha represents premium, doctor-led clinical Ayurvedic medicine. We restore biological balance and address metabolic, hormonal, skin, and hair disorders from their roots.
+          </p>
+          <div class="footer-quote">
+            "आयुर्वेदं अमृतम् — Ayurveda is immortality"
+          </div>
+          <div class="footer-social-wrap">
+            <a href="https://www.instagram.com/ayusiddha/" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Follow Ayusiddha on Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+        
+        <div class="footer-col collapsible-footer-col">
+          <h3>Quick Navigation</h3>
+          <ul class="footer-links-list">
+            <li><a href="index.html">Home Base</a></li>
+            <li><a href="about.html">About the Doctor</a></li>
+            <li><a href="services.html">Our Core Services</a></li>
+            <li><a href="shop.html">The Apothecary</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col collapsible-footer-col">
+          <h3>Clinical Specialties</h3>
+          <ul class="footer-links-list">
+            <li><a href="services.html">Panchakarma Detox</a></li>
+            <li><a href="services.html">Abhyanga Massage</a></li>
+            <li><a href="services.html">Shirodhara Therapy</a></li>
+            <li><a href="services.html">Hair Loss Treatment</a></li>
+            <li><a href="services.html">Skin Wellness Care</a></li>
+            <li><a href="services.html">PCOS & Cyst Balance</a></li>
+          </ul>
+        </div>
+        
+        <div class="footer-col collapsible-footer-col">
+          <h3>Contact & Info</h3>
+          <div class="footer-contact-info">
+            <span class="footer-contact-label">Secure Bookings</span>
+            <p>Video consultations scheduled via Calendly.</p>
+            
+            <span class="footer-contact-label">WhatsApp Helpline</span>
+            <p><a href="tel:+918302898820" style="color: var(--color-white); font-weight: 500;">+91 83028 98820</a></p>
+            
+            <span class="footer-contact-label">Email Assistance</span>
+            <p><a href="mailto:help.ayusiddha@gmail.com" style="color: var(--color-white);">help.ayusiddha@gmail.com</a></p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          &copy; 2026 Ayusiddha | All rights reserved.<span class="desktop-separator"> | </span><br class="mobile-break">Designed with ❤️ for healing
+        </div>
+        <div class="footer-meta">
+          Dr. Monali Pawar (BAMS, MD - Panchakarma) · Registered Medical Practitioner
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ── FLOATING WHATSAPP BUTTON ── -->
+  <div class="whatsapp-float" onclick="window.open('https://wa.me/918302898820?text=Hello%20Dr.%20Monali,%20I%20would%20like%20to%20inquire%20about%20an%20Ayurvedic%20consultation.', '_blank')" title="Chat with Dr. Monali on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+    </svg>
+  </div>
+
+  <!-- ── JAVASCRIPT ── -->
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('header');
+      if (window.scrollY > 40) {
+        header.classList.add('scrolled');
+      } else {
+        header.classList.remove('scrolled');
+      }
+    });
+    function switchTab(event, tabId) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+      event.currentTarget.classList.add('active');
+      document.getElementById(tabId).classList.add('active');
+    }
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('active');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      loadCart();
+
+      // Footer Collapsible Accordion on Mobile
+      document.querySelectorAll('.collapsible-footer-col h3').forEach(heading => {
+        heading.addEventListener('click', () => {
+          if (window.innerWidth <= 1024) {
+            heading.parentElement.classList.toggle('active');
+          }
+        });
+      });
+    });
+
+    /* ── CART LOGIC ── */
+    let cart = [];
+
+    function toggleCart() {
+      document.getElementById('cartPanel').classList.toggle('open');
+      document.getElementById('cartOverlay').classList.toggle('open');
+    }
+
+    function addToCart(id, name, price, size) {
+      const existing = cart.find(item => item.id === id);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({ id, name, price, size, quantity: 1 });
+      }
+      saveCart();
+      renderCart();
+      
+      // Open cart drawer immediately on add for visual feedback
+      document.getElementById('cartPanel').classList.add('open');
+      document.getElementById('cartOverlay').classList.add('open');
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(item => item.id === id);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        cart = cart.filter(i => i.id !== id);
+      }
+      saveCart();
+      renderCart();
+    }
+
+    function deleteItem(id) {
+      cart = cart.filter(i => i.id !== id);
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('ayusiddha_cart', JSON.stringify(cart));
+    }
+
+    function loadCart() {
+      const saved = localStorage.getItem('ayusiddha_cart');
+      if (saved) {
+        try {
+          cart = JSON.parse(saved);
+        } catch (e) {
+          cart = [];
+        }
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItemsContainer');
+      const countIndicator = document.getElementById('cartCount');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      
+      container.innerHTML = '';
+      
+      let totalQty = 0;
+      let subtotal = 0;
+      
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="cart-empty">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+            </svg>
+            <p>Your apothecary cart is empty.</p>
+          </div>
+        `;
+        countIndicator.style.display = 'none';
+      } else {
+        cart.forEach(item => {
+          totalQty += item.quantity;
+          subtotal += item.price * item.quantity;
+          
+          const itemEl = document.createElement('div');
+          itemEl.className = 'cart-item';
+          itemEl.innerHTML = `
+            <div class="cart-item-visual">
+              <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547"/>
+              </svg>
+            </div>
+            <div class="cart-item-info">
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-size">${item.size}</div>
+              <div class="cart-item-controls">
+                <div class="qty-controls">
+                  <button class="qty-btn" onclick="changeQty('${item.id}', -1)">-</button>
+                  <span class="qty-value">${item.quantity}</span>
+                  <button class="qty-btn" onclick="changeQty('${item.id}', 1)">+</button>
+                </div>
+                <div class="cart-item-price">₹${item.price * item.quantity}</div>
+                <button class="delete-item-btn" onclick="deleteItem('${item.id}')" aria-label="Delete item">
+                  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          `;
+          container.appendChild(itemEl);
+        });
+        
+        countIndicator.textContent = totalQty;
+        countIndicator.style.display = 'flex';
+      }
+      
+      subtotalEl.textContent = `₹${subtotal}`;
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return;
+      
+      let message = "Namaste Dr. Monali, I would like to order the following Ayurvedic formulations:\n\n";
+      let total = 0;
+      
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.quantity;
+        total += itemTotal;
+        message += `${index + 1}. *${item.name}* (${item.size}) - Qty: ${item.quantity} | ₹${itemTotal}\n`;
+      });
+      
+      message += `\n*Total Payable:* ₹${total}\n\nPlease share payment details and dispatch estimate for my order. Thank you!`;
+      
+      const whatsappUrl = `https://wa.me/918302898820?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+  </script>
+</body>
+</html>
